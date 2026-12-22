@@ -1,0 +1,1733 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f1eb;
+    color: #333;
+    overflow-x: hidden;
+}
+
+:root {
+    --gold: #c6a75e;
+    --dark-gold: #a88b48;
+    --ivory: #f8f5ef;
+    --grey: #777777;
+    --dark: #303030;
+}
+
+/* ENVELOPE SCREEN */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #d6d3cd, #f5f1e8);
+    perspective: 1200px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-container {
+    text-align: center;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 20px 20px rgba(0,0,0,.15));
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #c6c2b9;
+    border-radius: 5px;
+}
+
+.envelope-paper {
+    position: absolute;
+    width: 90%;
+    height: 190px;
+    left: 5%;
+    top: 5px;
+    background: #fffdf7;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.envelope-paper p {
+    color: var(--dark-gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.envelope-paper h2 {
+    margin-top: 12px;
+    font-size: 29px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #d9d5cc;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: #bdb8ae;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.wax-seal {
+    position: absolute;
+    z-index: 5;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    transition: opacity .5s ease;
+}
+
+.open-text {
+    margin-top: 35px;
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 3px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .4;
+    }
+}
+
+.envelope-container.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-container.open .envelope-paper {
+    transform: translateY(-130px);
+    z-index: 2;
+}
+
+.envelope-container.open .wax-seal {
+    opacity: 0;
+}
+
+
+/* INVITATION */
+
+#invitation {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#invitation.visible {
+    opacity: 1;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+
+    background:
+        linear-gradient(rgba(25,25,25,.48), rgba(25,25,25,.48)),
+        url("images/wed 7.jpg");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.12);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.small-title {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 85px);
+    font-weight: 400;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.gold-line {
+    width: 70px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+.wedding-date {
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.hero-message {
+    max-width: 500px;
+    margin: 25px auto;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.gold-button {
+    display: inline-block;
+    border: none;
+    background: var(--gold);
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 2px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.gold-button:hover {
+    background: var(--dark-gold);
+    transform: translateY(-3px);
+}
+
+
+/* GENERAL SECTION */
+
+section:not(.hero):not(.envelope-screen) {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+
+/* COUPLE */
+
+.couple-section {
+    text-align: center;
+    background: var(--ivory);
+}
+
+.couple-photo {
+    max-width: 550px;
+    height: 450px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.couple-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.couple-description {
+    max-width: 600px;
+    margin: 35px auto 0;
+    line-height: 2;
+    color: var(--grey);
+}
+
+
+/* PHOTO BREAK */
+
+.photo-break {
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+        url("images/wed 5.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.photo-break-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.photo-break-content {
+    position: relative;
+    color: white;
+}
+
+.photo-break-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 50px);
+    font-style: italic;
+}
+
+.photo-break-content span {
+    display: block;
+    margin-top: 25px;
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: var(--gold);
+}
+
+
+/* DETAILS */
+
+.details-section {
+    background: #eeece6;
+    text-align: center;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.detail-card {
+    background: #faf8f3;
+    padding: 45px 20px;
+    border: 1px solid #e4ddce;
+    transition: .3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.07);
+}
+
+.detail-icon {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.detail-card h3 {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin: 20px 0;
+}
+
+.detail-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+}
+
+.detail-card small {
+    display: block;
+    margin-top: 10px;
+    color: var(--grey);
+}
+
+
+/* TIMELINE */
+
+.timeline-section {
+    background: var(--ivory);
+}
+
+.timeline {
+    max-width: 600px;
+    margin: auto;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px 0;
+    border-bottom: 1px solid #ded9cf;
+}
+
+.timeline-item span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.timeline-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.timeline-item p {
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* GALLERY */
+
+.gallery-section {
+    background: #eeece6;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: .4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+
+/* RSVP */
+
+.rsvp-section {
+    background: var(--ivory);
+    text-align: center;
+}
+
+.rsvp-description {
+    color: var(--grey);
+    margin-bottom: 30px;
+}
+
+#rsvpForm {
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#rsvpForm input,
+#rsvpForm select {
+    padding: 15px;
+    border: 1px solid #d8d1c4;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+#rsvpMessage {
+    margin-top: 20px;
+    color: var(--dark-gold);
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: #333;
+    color: white;
+}
+
+footer p {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+footer span {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* MUSIC BUTTON */
+
+.music-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    border: 1px solid var(--gold);
+    background: rgba(40,40,40,.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .envelope {
+        width: 280px;
+        height: 190px;
+    }
+
+    .envelope-paper {
+        height: 165px;
+    }
+
+    .envelope-paper h2 {
+        font-size: 24px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery img {
+        height: 200px;
+    }
+
+    .couple-photo {
+        height: 350px;
+    }
+
+    section:not(.hero):not(.envelope-screen) {
+        padding: 75px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 38px;
+    }
+
+    .photo-break {
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 400px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 280px;
+    }
+}
+
+
+/* PRINCIPAL SPONSORS */
+
+.sponsors-section {
+    padding: 90px 8%;
+    background: #F4F0E8;
+    text-align: center;
+}
+
+.principal-sponsors {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    background: #F8F5EE;
+    border: 1px solid #D4BD83;
+    text-align: left;
+}
+
+.sponsor-column {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sponsor-column p {
+    color: #55534D;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* GUEST LIST */
+
+.guest-section {
+    padding: 90px 8%;
+    background: #EAE6DD;
+    text-align: center;
+}
+
+.guest-description {
+    color: #777064;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.guest-list {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.guest-list p {
+    padding: 15px;
+    background: #F8F5EE;
+    border-bottom: 1px solid #D4BD83;
+    color: #55534D;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .principal-sponsors {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 9px;
+    }
+
+    .sponsor-column p {
+        font-size: 14px;
+    }
+
+    .guest-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PEER SPONSORS */
+
+.peer-sponsors-section {
+    background: #EAE6DD;
+    padding: 90px 8%;
+}
+
+.peer-sponsors {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    background: #F8F5EE;
+    border: 1px solid #D4BD83;
+    text-align: left;
+}
+
+.peer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.peer-column p {
+    color: #55534D;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+
+/* CANDLE, VEIL AND CORD SPONSORS */
+
+.special-sponsors {
+    max-width: 1000px;
+    margin: 55px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    text-align: center;
+}
+
+.special-sponsor {
+    padding: 30px 15px;
+    background: #F8F5EE;
+    border: 1px solid #D4BD83;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.special-sponsor:first-child {
+    grid-column: 1 / -1;
+}
+
+.special-sponsor h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    color: #49443B;
+    text-align: center;
+}
+
+.special-sponsor .gold-line {
+    margin: 15px auto;
+}
+
+.special-sponsor p {
+    color: #55534D;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .special-sponsors {
+        grid-template-columns: 1fr;
+    }
+
+    .special-sponsor:first-child {
+        grid-column: auto;
+    }
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .peer-sponsors {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 8px;
+    }
+
+    .peer-column p {
+        font-size: 14px;
+    }
+
+    .special-sponsors {
+        grid-template-columns: 1fr;
+    }
+
+    .special-sponsor:first-child {
+        grid-column: auto;
+    }
+}
+
+
+/* CENTER PRINCIPAL SPONSORS */
+
+.principal-sponsors {
+    text-align: center;
+}
+
+.sponsor-column {
+    align-items: center;
+}
+
+.sponsor-column p {
+    text-align: center;
+}
+
+
+/* CENTER PEER SPONSORS */
+
+.peer-sponsors {
+    text-align: center;
+}
+
+.peer-column {
+    align-items: center;
+}
+
+.peer-column p {
+    text-align: center;
+}
+
+
+/* CENTER SPONSOR SECTION HEADINGS */
+
+.sponsors-section .section-heading,
+.peer-sponsors-section .section-heading {
+    text-align: center;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .principal-sponsors,
+    .peer-sponsors {
+        grid-template-columns: 1fr;
+    }
+
+    .sponsor-column,
+    .peer-column {
+        align-items: center;
+    }
+}
+
+
+
+/* =====================================
+   WEDDING ENTOURAGE
+===================================== */
+
+.entourage-section {
+    padding: 90px 8%;
+    background: #F4F0E8;
+    text-align: center;
+}
+
+.entourage-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px;
+}
+
+.entourage-row {
+    width: 100%;
+
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 30px;
+}
+
+.entourage-row.single {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.entourage-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 30px 20px;
+    background: #F8F5EE;
+    border: 1px solid #D4BD83;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.entourage-card h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-style: italic;
+    font-weight: normal;
+    color: #49443B;
+    margin-bottom: 18px;
+}
+
+.entourage-card p {
+    color: #55534D;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 650px) {
+
+    .entourage-section {
+        padding: 50px 12px;
+    }
+
+    .entourage-container {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px;
+        width: 100%;
+    }
+
+    /* Two cards per row */
+    .entourage-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px;
+        width: 100%;
+    }
+
+    /* Flower Girls and Ring Bearer */
+    .entourage-row.single {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .entourage-card {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 8px;
+    }
+
+    .entourage-card h2 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .entourage-card p {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: break-word;
+        word-break: normal;
+        margin: 3px 0;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE PHONES
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+    .entourage-row {
+        gap: 8px;
+    }
+
+    .entourage-card {
+        padding: 20px 6px;
+    }
+
+    .entourage-card h2 {
+        font-size: 17px;
+    }
+
+    .entourage-card p {
+        font-size: 11px;
+    }
+
+}
+
+
+
+/* GUEST INFORMATION SECTION */
+
+.guest-information {
+    padding: 90px 8%;
+    background: #F4F0E8;
+    color: #49443B;
+}
+
+.info-block {
+    max-width: 900px;
+    margin: 0 auto 85px;
+    text-align: center;
+}
+
+.info-block:last-child {
+    margin-bottom: 0;
+}
+
+.info-block .section-heading {
+    margin-bottom: 25px;
+}
+
+.info-block .section-heading h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: normal;
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+/* ATTIRE */
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.color-circle {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 2px solid #D8D0C0;
+}
+
+.color-circle.yellow {
+    background: #EACB55;
+}
+
+.color-circle.lemon-yellow {
+    background: #FFF44F;
+}
+
+.color-circle.butter-yellow {
+    background: #F6D875;
+}
+
+.color-circle.light-grey {
+    background: #C4C4C0;
+}
+
+.attire-block > p,
+.gift-block > p,
+.plus-one-block > p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #55534D;
+}
+
+.attire-guidelines {
+    margin-top: 18px;
+}
+
+.attire-guidelines p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #55534D;
+}
+
+/* GIFT GUIDE */
+
+.gift-block {
+    max-width: 750px;
+}
+
+.gift-block > p {
+    font-weight: 600;
+}
+
+/* PLUS ONE */
+
+.plus-one-block {
+    max-width: 800px;
+}
+
+.plus-one-block > p {
+    font-weight: 600;
+}
+
+/* CELEBRATION DETAILS */
+
+.celebration-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.celebration-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.celebration-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #EAE3D5;
+    border: 1px solid #D4BD83;
+    color: #A98A43;
+    font-size: 32px;
+}
+
+.celebration-item p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #55534D;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+    .guest-information {
+        padding: 65px 6%;
+    }
+
+    .info-block {
+        margin-bottom: 65px;
+    }
+
+    .attire-block > p,
+    .gift-block > p,
+    .plus-one-block > p {
+        font-size: 15px;
+    }
+
+    .celebration-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .celebration-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .color-circle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+/* =================================
+   YELLOW FLORAL SPONSOR BOXES
+================================= */
+
+/* KEEP ORIGINAL SECTION BACKGROUNDS */
+
+/* PRINCIPAL SPONSORS */
+.principal-sponsors {
+    background: #FFF4C9;
+    border: 2px solid #D4AE4F;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(120, 90, 30, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* PEER SPONSORS */
+.peer-sponsors {
+    background: #FFF4C9;
+    border: 2px solid #D4AE4F;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(120, 90, 30, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* CANDLE, VEIL AND CORD */
+.special-sponsor {
+    background: #FFF4C9;
+    border: 2px solid #D4AE4F;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(120, 90, 30, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* WEDDING ENTOURAGE */
+.entourage-card {
+    background: #FFF4C9;
+    border: 2px solid #D4AE4F;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(120, 90, 30, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* FLOWER DECORATIONS */
+.principal-sponsors::before,
+.peer-sponsors::before,
+.special-sponsor::before,
+.entourage-card::before {
+    content: "❀";
+    position: absolute;
+    top: 5px;
+    left: 12px;
+    color: #D5A52D;
+    opacity: 0.55;
+    font-size: 32px;
+    pointer-events: none;
+}
+
+.principal-sponsors::after,
+.peer-sponsors::after,
+.special-sponsor::after,
+.entourage-card::after {
+    content: "✿";
+    position: absolute;
+    bottom: 5px;
+    right: 12px;
+    color: #D5A52D;
+    opacity: 0.55;
+    font-size: 32px;
+    pointer-events: none;
+}
+
+/* SPONSOR TEXT */
+.sponsor-column p,
+.peer-column p,
+.special-sponsor p,
+.entourage-card p {
+    color: #514B3E;
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADINGS */
+.special-sponsor h2,
+.entourage-card h2 {
+    color: #806321;
+}
+
+/* Main section backgrounds */
+body {
+    background-color: #F5F1E8;
+}
+
+/* Keep the sections consistent */
+.sponsors-section,
+.peer-sponsors-section,
+.entourage-section,
+.guest-information {
+    background-color: #F5F1E8;
+}
+
+/* Sponsors section background */
+.sponsors-section,
+.peer-sponsors-section,
+.entourage-section {
+    background-color: #FFF4C9;
+}
+
+/* Sponsor and entourage boxes */
+.principal-sponsors,
+.peer-sponsors,
+.special-sponsor,
+.entourage-card {
+    background-color: #F5F1E8;
+    border: 2px solid #D4AE4F;
+    border-radius: 12px;
+}
+
+/* Wedding Video Section */
+.wedding-video-section {
+    padding: 90px 20px;
+    text-align: center;
+    background-color: #FFF4C9;
+}
+
+.video-heading {
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.video-subtitle {
+    color: #B8953D;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.video-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #514B3E;
+    margin: 12px 0;
+}
+
+.video-divider {
+    width: 75px;
+    height: 2px;
+    background-color: #D4AE4F;
+    margin: 20px auto;
+}
+
+.video-description {
+    color: #777064;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.wedding-video-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 12px;
+    background-color: #F5F1E8;
+    border: 2px solid #D4AE4F;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.wedding-video-container video {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #222;
+}
+
+.video-caption {
+    margin-top: 25px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #806321;
+    font-size: 17px;
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+    .wedding-video-section {
+        padding: 60px 15px;
+    }
+
+    .video-heading h2 {
+        font-size: 29px;
+    }
+}
+
+.video-play-instruction {
+    margin-top: 18px;
+    color: #806321;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 1px;
+    animation: videoTextFade 2s ease-in-out infinite alternate;
+}
+
+@keyframes videoTextFade {
+    from {
+        opacity: 0.6;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE WEDDING INVITATION
+===================================== */
+
+/* General responsive settings */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+/* Make sections fit the screen */
+section {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+    section {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .wedding-video-container {
+        width: 100%;
+        max-width: 750px;
+    }
+
+    .wedding-video-container video {
+        width: 100%;
+        height: auto;
+    }
+
+    .entourage-container {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* General page spacing */
+    section {
+        padding: 45px 15px;
+    }
+
+    /* Headings */
+    h1 {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+
+    h2 {
+        font-size: clamp(23px, 6vw, 30px);
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Envelope */
+    #envelopeContainer {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Main invitation */
+    #invitation {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* =====================================
+       PRINCIPAL AND PEER SPONSORS
+       KEEP TWO COLUMNS ON MOBILE
+    ===================================== */
+
+    .principal-sponsors,
+    .peer-sponsors {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        padding: 15px 8px;
+    }
+
+    .sponsor-column,
+    .peer-column {
+        min-width: 0;
+        width: 100%;
+        padding: 5px;
+        text-align: center;
+    }
+
+    .sponsor-column p,
+    .peer-column p {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       CANDLE, VEIL AND CORD SPONSORS
+    ===================================== */
+
+    .special-sponsors {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .special-sponsor {
+        min-width: 0;
+        padding: 15px 8px;
+        text-align: center;
+    }
+
+    .special-sponsor:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .special-sponsor p {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       WEDDING ENTOURAGE
+    ===================================== */
+
+    .entourage-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .entourage-card {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 8px;
+        text-align: center;
+    }
+
+    .entourage-card h2 {
+        font-size: 16px;
+    }
+
+    .entourage-card p {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* =====================================
+       GUEST INFORMATION
+    ===================================== */
+
+    .guest-information {
+        width: 100%;
+    }
+
+    .info-block {
+        width: 100%;
+        padding: 18px 12px;
+    }
+
+    .color-palette {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* =====================================
+       WEDDING VIDEO
+    ===================================== */
+
+    .wedding-video-section {
+        padding: 50px 12px;
+    }
+
+    .wedding-video-container {
+        width: 100%;
+        padding: 7px;
+    }
+
+    .wedding-video-container video {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+    }
+
+    .video-heading h2 {
+        font-size: 27px;
+    }
+
+    .video-description {
+        font-size: 13px;
+    }
+
+    .video-play-instruction {
+        font-size: 13px;
+    }
+
+    /* =====================================
+       BUTTONS AND RSVP
+    ===================================== */
+
+    button,
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    #rsvpForm {
+        width: 100%;
+    }
+
+    #rsvpForm input,
+    #rsvpForm select,
+    #rsvpForm textarea {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   VERY SMALL PHONES
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+    section {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .principal-sponsors,
+    .peer-sponsors {
+        gap: 5px;
+        padding: 10px 5px;
+    }
+
+    .sponsor-column p,
+    .peer-column p {
+        font-size: 11px;
+    }
+
+    .entourage-container {
+        gap: 8px;
+    }
+
+    .entourage-card {
+        padding: 12px 5px;
+    }
+
+}
+
+
+/* PARENTS OF THE COUPLE */
+
+.parents-section {
+    padding: 70px 8%;
+    background: #F4F0E8;
+    text-align: center;
+}
+
+.parents-container {
+    max-width: 900px;
+    margin: 30px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.parents-card {
+    background: #F8F5EE;
+    border: 1px solid #D4BD83;
+    border-radius: 12px;
+    padding: 35px 20px;
+    box-shadow: 0 5px 15px rgba(120, 90, 30, 0.08);
+}
+
+.parents-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: normal;
+    color: #806321;
+    margin-bottom: 20px;
+}
+
+.parents-card p {
+    color: #55534D;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+
+    .parents-section {
+        padding: 50px 15px;
+    }
+
+    .parents-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .parents-card {
+        padding: 25px 15px;
+    }
+
+    .parents-card h3 {
+        font-size: 21px;
+    }
+
+    .parents-card p {
+        font-size: 14px;
+    }
+
+}
